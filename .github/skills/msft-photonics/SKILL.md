@@ -23,3 +23,11 @@ The repository describes itself as covering photonic network simulations, hollow
 - Do not assume that the npm package name `@alexandrepedrosaai/msft-photonics` defines commands, exports, or runtime behavior; confirm any such details in repository documentation or manifests before relying on them.
 - Do not trigger costly simulations, accelerator workloads, FPGA programming, or physical-device actions without explicit authorization.
 - Never present syntax checks as proof of runtime correctness or physical/model validity.
+
+## Zenith Training and Brainwave Inference Context
+
+- Perform model training locally in the configured Zenith environment. Project Brainwave is an FPGA target for inference with an already-trained model; it is not a training accelerator.
+- Keep training, model conversion/compatibility, and inference/deployment as separate stages. Treat Brainwave as a possible inference destination only after training has produced an identified artifact.
+- Do not assume a Zenith runner, hardware details, commands, data or artifact paths, resource limits, Brainwave model format, compiler/runtime, endpoint, service, or credentials. Follow only configuration documented in the project or explicitly supplied by the user; identify missing requirements instead of guessing.
+- Do not start or resume training, consume compute, incur costs, deploy, or invoke inference unless explicitly requested and the relevant authorized configuration is available. Do not claim target compatibility or successful execution without validation evidence.
+- Protect datasets, checkpoints, model artifacts, and credentials; keep them in authorized locations, preserve existing outputs, and respect applicable data/model licenses and approvals.
